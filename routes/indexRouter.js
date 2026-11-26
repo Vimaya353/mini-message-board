@@ -26,4 +26,15 @@ indexRouter.post("/new",(req,res) => {
    res.redirect("/");
 });
 
+indexRouter.get("/messages/:id",(req,res) => {
+    const id = Number(req.params.id);
+    const message = messages[id];
+
+    if (!message) {
+        return res.status(404).send("Message not found");
+    }
+
+    res.render("message",{title:"Message Details",message:message});
+});
+
 module.exports = indexRouter;
